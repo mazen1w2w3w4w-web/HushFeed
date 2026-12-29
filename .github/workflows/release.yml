@@ -1,0 +1,63 @@
+name: Build and Release Patches
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.91.0)'
+        required: true
+        default: 'v0.91.0'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build Android patch bundle
+        run: ./gradlew :patches:buildAndroid --dependency-verification=lenient --no-daemon
+
+      - name: Compute SHA-256 checksum
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          cd patches/build/release
+          sha256sum "patches-${VERSION}.mpp" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create or update GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          BUNDLE="patches/build/release/patches-${VERSION}.mpp"
+          SUMS="patches/build/release/SHA256SUMS.txt"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$BUNDLE" "$SUMS" --clobber
+          else
+            gh release create "$TAG" "$BUNDLE" "$SUMS" \
+              --title "HushFeed ${TAG} — تعديلاتك (Data Saver & Sad Filter)" \
+              --notes "HushFeed ${TAG} built from mazen1w2w3w4w-web/HushFeed with password-protected تعديلاتك (646464), sad content & music blocker, Eco codecs (AV1 SW-allowed → VP9 → ByteVC2 → HEVC → H.264), 320p default with lower/higher fallback, Eco audio (Opus → HE-AAC → AAC → MP3), preload cap (default 1, supports 0), and today-only data usage log."
+          fi
