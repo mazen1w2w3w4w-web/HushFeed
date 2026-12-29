@@ -29,8 +29,11 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: |
+          SDK_BIN="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDK_BIN" ]; then SDK_BIN=$(find "${ANDROID_HOME}/cmdline-tools" -name sdkmanager | head -n1); fi
+          yes | "$SDK_BIN" --licenses >/dev/null || true
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
