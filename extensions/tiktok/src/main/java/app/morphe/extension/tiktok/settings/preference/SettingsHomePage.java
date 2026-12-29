@@ -76,6 +76,7 @@ final class SettingsHomePage {
      * comes first, with Ghost mode on its page; the Feature Gate Lab and About close the App group.
      */
     private enum Group {
+        CUSTOM_MODS("Your modifications", Section.CUSTOM_MODS),
         PRIVACY("Privacy", Section.PRIVACY, Section.REGION),
         CONTENT("Content", Section.FEED_FILTER, Section.FEED_NAVIGATION, Section.COMMENTS,
                 Section.INBOX, Section.SHARE),
@@ -235,6 +236,13 @@ final class SettingsHomePage {
         if (list) fragment.closePage();
         for (java.util.Map.Entry<Section, SettingsMenuPreference> entry : sectionMenus.entrySet()) {
             SettingsMenuPreference menu = entry.getValue();
+            if (list && entry.getKey() == Section.CUSTOM_MODS
+                    && !app.morphe.extension.tiktok.custommods.CustomModsLock.isUnlocked()) {
+                menu.setExpandable(true);
+                menu.setExpanded(false);
+                menu.setSelectable(true);
+                continue;
+            }
             if (list) {
                 expandSection(entry.getKey());
                 menu.setExpandable(false);
@@ -511,6 +519,10 @@ final class SettingsHomePage {
     }
 
     void expandSection(Section section) {
+        if (section == Section.CUSTOM_MODS
+                && !app.morphe.extension.tiktok.custommods.CustomModsLock.isUnlocked()) {
+            return;
+        }
         SettingsMenuPreference menu = sectionMenus.get(section);
         if (menu == null) return;
         if (builtSections.add(section)) {
@@ -557,6 +569,7 @@ final class SettingsHomePage {
     /** Its tile's colour, from the palette every Hush package shares (HushGram's CategoryTiles). */
     private static int tile(Section section) {
         switch (section) {
+            case CUSTOM_MODS: return CategoryTiles.PURPLE;
             case PRIVACY: case FEED_NAVIGATION: case BEHAVIOR: return CategoryTiles.INDIGO;
             case SCREEN_TIME: return CategoryTiles.PURPLE;
             case INBOX: case DOWNLOADS: case DIAGNOSTICS: case BACKUP: return CategoryTiles.GREEN;

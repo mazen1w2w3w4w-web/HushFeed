@@ -99,6 +99,7 @@ final class SettingsIcons {
             case GRID: return FEED;
             case LIST: return MENU;
             case BLOCKED: return LOCK;
+            case LOCK: return LOCK;
             default: return SETTINGS;
         }
     }

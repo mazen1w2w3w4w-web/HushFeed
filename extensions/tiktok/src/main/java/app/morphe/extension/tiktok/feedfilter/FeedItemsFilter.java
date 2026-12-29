@@ -63,6 +63,7 @@ public final class FeedItemsFilter {
         new ImageVideoFilter(),
         new ShopFilter(),
         new SoundFilter(),
+        new app.morphe.extension.tiktok.custommods.CustomModsFilter(),
         PAID_PARTNERSHIP_FILTER,
         COMMISSION_FILTER,
         LOCATION_FILTER,

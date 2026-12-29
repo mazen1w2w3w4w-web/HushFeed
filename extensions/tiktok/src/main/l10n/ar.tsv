@@ -5276,3 +5276,78 @@ Send them once I reply	أرسلها بعد أن أرد
 A chat stays unread for the other person until you send a message in it. For five minutes after each message you send there, they see when you've read the chat.	تبقى الدردشة غير مقروءة لدى الشخص الآخر حتى ترسل فيها رسالة. ولمدة خمس دقائق بعد كل رسالة ترسلها فيها، يرى متى قرأت الدردشة.
 Watch LIVEs signed out	مشاهدة البث المباشر دون تسجيل الدخول
 While you're signed out, a LIVE you tap plays on tiktok.com's page inside TikTok instead of TikTok's sign-in screen. Signed in, LIVEs open as usual.	عندما تكون غير مسجّل الدخول، يُعرض البث المباشر الذي تنقر عليه في صفحة tiktok.com داخل TikTok بدلًا من شاشة تسجيل الدخول في TikTok. وعند تسجيل الدخول، يُفتح البث المباشر كالمعتاد.
+Your modifications	تعديلاتك
+Data saver, codecs, sad filter and daily usage	توفير الباقة والكودك وحجب المحتوى الحزين واستهلاك اليوم
+Enter the password to open Your modifications.	أدخل كلمة السر لفتح قسم تعديلاتك.
+Wrong password. Try again.	كلمة السر غير صحيحة. حاول مرة أخرى.
+Sad content and music blocking	حجب المحتوى والأغاني الحزينة
+Block sad content and sad songs	حجب المحتوى الحزين والأغاني الحزينة
+Checks captions, hashtags, song names, sound authors, text stickers, and creator names before TikTok downloads or preloads a video.	يفحص الوصف والهاشتاجات وأسماء الأغاني وأصحاب الصوت والنصوص على الفيديو وأسماء الحسابات قبل أن يحمّل تيك توك الفيديو أو يحفظه مسبقًا.
+Blocked sad keywords (one per line)	الكلمات المفتاحية المحجوبة (كلمة في كل سطر)
+Write one keyword, hashtag, or song name per line. Matching checks video metadata first before loading the video.	اكتب كلمة مفتاحية أو هاشتاج أو اسم أغنية في كل سطر. يتم الفحص على البيانات الوصفية أولًا قبل تحميل الفيديو.
+Sample caption or song name to test	اكتب وصفًا أو اسم أغنية للتجربة
+Restore default sad keywords	استعادة الكلمات الحزينة الافتراضية
+Replaces the list above with the built-in Arabic and English sad content and song keywords.	يستبدل القائمة أعلاه بقائمة الكلمات العربية والإنجليزية الجاهزة لحجب المحتوى والأغاني الحزينة.
+Replace your current keyword list with the default sad keywords?	هل تريد استبدال قائمتك الحالية بالكلمات الحزينة الافتراضية؟
+Type a caption, hashtag, or song name to test.	اكتب وصفًا أو هاشتاجًا أو اسم أغنية للتجربة.
+Not blocked by any keyword line.	لن يتم حجب هذا النص بأي كلمة في القائمة.
+Blocked by line: %1$s	محجوب بسبب السطر: %1$s
+Video codec and resolution	كودك الفيديو والدقة
+Device decoder support	دعم مفككات الكودك في هاتفك
+Preferred video codec	كودك الفيديو المفضل
+Eco (AV1 → VP9 → ByteVC2 → HEVC → H.264)	الأوفر (AV1 ← VP9 ← ByteVC2 ← HEVC ← H.264)
+AV1 first (software fallback allowed)	AV1 أولًا (السماح بالتشغيل البرمجي)
+VP9 first	VP9 أولًا
+ByteVC2 first	ByteVC2 أولًا
+HEVC / H.265 (ByteVC1) first	HEVC / H.265 (ByteVC1) أولًا
+H.264 (AVC) first	H.264 (AVC) أولًا
+Automatic (TikTok default)	تلقائي (افتراضي تيك توك)
+Eco chooses AV1 first, then VP9, ByteVC2, HEVC (H.265), and H.264. Applies to playback and preloaded videos.	وضع الأوفر يختار AV1 أولًا ثم VP9 ثم ByteVC2 ثم HEVC (H.265) ثم H.264. يطبق على التشغيل والتحميل المسبق.
+Allow AV1 without hardware decoder	تشغيل AV1 حتى بدون دعم عتادي
+Keeps AV1 first even if your phone has no hardware AV1 chip so software decoding can run.	يبقي AV1 أولًا حتى لو لم يدعمه هاتفك عتاديًا ليعمل بفك التشفير البرمجي.
+Preferred video resolution	دقة الفيديو المفضلة
+320p	320p
+288p	288p
+240p	240p
+432p	432p
+576p	576p
+640p	640p
+960p	960p
+1440p	1440p
+2160p	2160p
+Choose the target resolution for playback and preloading. Default is 320p.	اختر الدقة المطلوبة للتشغيل والتحميل المسبق. الافتراضي هو 320p.
+If chosen resolution is unavailable	إذا كانت الدقة المختارة غير متوفرة
+Choose lower resolution	اختيار الدقة الأقل منها
+Choose higher resolution	اختيار الدقة الأعلى منها
+When TikTok does not offer your exact resolution, pick the closest lower or higher one.	عندما لا يوفر تيك توك الدقة المختارة بالضبط، يختار أقرب دقة أقل أو أعلى منها.
+Audio codec	كودك الصوت
+Preferred audio codec	كودك الصوت المفضل
+Eco (Opus → HE-AAC → AAC → MP3)	الأوفر (Opus ← HE-AAC ← AAC ← MP3)
+Opus first	Opus أولًا
+HE-AAC first	HE-AAC أولًا
+AAC first	AAC أولًا
+MP3 first	MP3 أولًا
+Eco picks Opus first, then HE-AAC, AAC, and MP3 when offered by TikTok's adaptive model.	وضع الأوفر يختار Opus أولًا ثم HE-AAC ثم AAC ثم MP3 عندما يتيحها تيك توك.
+Preload and buffering control	التحكم في التحميل المسبق
+Limit TikTok video preloading	تحديد عدد الفيديوهات المحمّلة مسبقًا
+Stops TikTok from preloading many videos ahead so you save mobile data. Preloaded videos follow your resolution and codec settings above.	يمنع تيك توك من تحميل فيديوهات كثيرة مسبقًا لتوفير الباقة. الفيديوهات المحمّلة تتبع نفس الدقة والكودك المختارين.
+Videos to preload after current video	عدد الفيديوهات بعد الفيديو الحالي
+Choose 0 to stop preloading ahead, or 1 to 10 upcoming videos. Restart TikTok after changing this.	اختر 0 لإيقاف التحميل المسبق تمامًا، أو من 1 إلى 10 فيديوهات قادمة. أعد تشغيل تيك توك بعد التغيير.
+Today's usage only	استهلاك اليوم فقط
+Track today's videos and data usage	تتبع فيديوهات واستهلاك اليوم فقط
+Records only today's played videos, real codecs, resolutions, and data used. Previous days are deleted automatically.	يسجل فيديوهات اليوم فقط والكودك الحقيقي والدقة والبيانات المستهلكة، ويمسح الأيام السابقة تلقائيًا.
+View today's video and data log	عرض سجل فيديوهات واستهلاك اليوم
+Clear today's usage log	مسح سجل اليوم
+Deletes all recorded video stats for today.	يمسح كل بيانات الفيديوهات المسجلة اليوم.
+Delete all usage records for today?	هل تريد مسح كل سجلات الاستهلاك لليوم؟
+Date: %1$s · Played: %2$d · Blocked: %3$d · Used: %4$s	التاريخ: %1$s · المشغَّل: %2$d · المحجوب: %3$d · الاستهلاك: %4$s
+Date: %1$s\nVideos played today: %2$d\nBlocked sad videos today: %3$d\nTotal data used today: %4$s	التاريخ: %1$s\nالفيديوهات المشغّلة اليوم: %2$d\nالفيديوهات الحزينة المحجوبة: %3$d\nإجمالي الاستهلاك اليوم: %4$s
+(Previous days are automatically deleted at midnight.)	(يتم مسح جميع الأيام السابقة تلقائيًا عند منتصف الليل.)
+No videos played today yet.	لم يتم تشغيل أي فيديوهات اليوم بعد.
+Today's video and data log	سجل فيديوهات واستهلاك اليوم
+Video codec	كودك الفيديو
+Resolution	الدقة
+Data used	الاستهلاك
+File size	حجم الملف
+Real decoder	فك تشفير حقيقي
+Selected gear	المسار المختار

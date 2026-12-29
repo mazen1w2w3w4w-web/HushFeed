@@ -26,6 +26,7 @@ public final class DecoderPriority {
 
     /** The format TikTok's decoder wrapper is about to configure a decoder with. */
     public static void setDecoderPriority(MediaFormat format) {
+        app.morphe.extension.tiktok.custommods.CustomModsUsageTracker.onDecoderConfigured(format);
         if (!SettingsStatus.decoderPriorityEnabled || !Settings.LOW_PRIORITY_DECODE.get()) return;
         String mime = format.getString(MediaFormat.KEY_MIME);
         if (mime == null || !mime.startsWith("video/")) return;

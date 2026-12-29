@@ -112,6 +112,9 @@ public final class PlaybackQuality {
      * to software the way every later play's does, since only the startup window changes.
      */
     public static int startupSoftwareLimit(int play, int limit) {
+        if (app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.shouldAllowSoftwareAv1()) {
+            return limit;
+        }
         if (play < 1 || play >= limit || !SettingsStatus.playbackQualityEnabled
                 || !Settings.HARDWARE_DECODE.get() || !hasHardwareHevc()) return limit;
         HookStatus.bound(FAMILY, "startup software limit skipped");
@@ -168,6 +171,8 @@ public final class PlaybackQuality {
      * on mobile data still gives 360p.
      */
     public static String mode() {
+        String custom = app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.resolutionMode();
+        if (!"auto".equals(custom)) return custom;
         String mode = Settings.PLAYBACK_QUALITY.get();
         String mobile = effectiveMode(mode, Settings.PLAYBACK_QUALITY_METERED.get(), true);
         if (java.util.Objects.equals(mobile, mode)) {
@@ -325,22 +330,32 @@ public final class PlaybackQuality {
      * family reading as broken on a build where the path works.
      */
     private static List<?> filterGears(List<?> original, String owner, String member) {
+        String customCodec = app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.videoCodecMode();
+        String customRes = app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.resolutionMode();
+        boolean customActive = !"auto".equals(customCodec) || !"auto".equals(customRes);
         String mode = mode();
         long cap = bitrateCap();
-        boolean automatic = "auto".equals(mode);
+        boolean automatic = "auto".equals(mode) && !customActive;
         if (original == null || original.isEmpty() || (automatic && cap == 0)) return original;
-        // With Prefer H.264 video or Play SDR instead of HDR on, the choice is made among the
-        // gears those switches keep, whichever of the setter hooks runs first. The bitrate
-        // limit then takes out what's too heavy for this video.
-        List<?> preferred = H264Playback.preferredGears(original);
+        List<?> preferred = !"auto".equals(customCodec)
+                ? SdrPlayback.dropHdr(original)
+                : H264Playback.preferredGears(original);
         List<?> offered = underCap(preferred, cap);
         describeCap(owner, member, cap, preferred, offered);
         if (automatic) {
-            // TikTok goes on choosing, among what the limit left.
             HookStatus.bound(FAMILY, owner + '#' + member);
             return offered;
         }
-        Object selected = QualitySelector.choose(offered, mode);
+        Object selected = customActive
+                ? app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.chooseGear(
+                        offered,
+                        customRes,
+                        customCodec,
+                        app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.fallbackMode())
+                : QualitySelector.choose(offered, mode);
+        if (selected == null && customActive && !"auto".equals(mode)) {
+            selected = QualitySelector.choose(offered, mode);
+        }
         if (selected == null) {
             HookStatus.missingMember(FAMILY, "playable gear list from", owner, member);
             if (DESCRIBED.add(owner + '#' + member)) {
@@ -349,10 +364,8 @@ public final class PlaybackQuality {
             }
             return offered;
         }
+        app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.recordPickedGear(selected);
         HookStatus.bound(FAMILY, owner + '#' + member);
-        // One gear is nothing to choose from. The list goes back as it came and no line is
-        // written, or a feed of single-gear items pushes the choices that matter out of the
-        // export, which is what the first export with gear lines in it looked like.
         if (offered.size() == 1) return offered;
         describeChoice(owner, member, mode, offered, selected);
         return new ArrayList<>(Collections.singletonList(selected));
@@ -402,13 +415,19 @@ public final class PlaybackQuality {
 
     public static Object cacheModel(Object original) {
         // Native parsed objects can retain a previous quality. Rebuild them from the filtered model.
-        return "auto".equals(mode()) && bitrateCap() == 0 ? original : null;
+        return "auto".equals(mode()) && bitrateCap() == 0
+                && !app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.isMediaOverrideActive()
+                ? original : null;
     }
 
     public static Map<?, ?> filterMap(Map<?, ?> original) {
+        if (original == null) return null;
+        if (app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.isMediaOverrideActive()) {
+            return app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.filterDashMap(original);
+        }
         String mode = mode();
         long cap = bitrateCap();
-        if (original == null || ("auto".equals(mode) && cap == 0)) return original;
+        if ("auto".equals(mode) && cap == 0) return original;
         Object raw = original.get("dynamic_video");
         if (!(raw instanceof Map<?, ?>)) return original;
         Map<?, ?> dynamic = (Map<?, ?>) raw;
@@ -452,17 +471,28 @@ public final class PlaybackQuality {
      * Hook status row, which names the getter and says it once.
      */
     private static String filterJson(String original, String owner, String getter) {
+        boolean customActive = app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.isMediaOverrideActive();
         String mode = mode();
         long cap = bitrateCap();
-        if (original == null || ("auto".equals(mode) && cap == 0)) return original;
-        // The getter is part of what is cached. Both getters can hand back the same unusable
-        // string, and without this the first one to arrive answers for the second and Hook
-        // status names only one of them.
-        String choice = (cap == 0 ? mode : mode + '@' + cap) + (Settings.PLAY_SDR.get() ? "+sdr" : "");
+        if (original == null || (!customActive && "auto".equals(mode) && cap == 0)) return original;
+        String choice = (cap == 0 ? mode : mode + '@' + cap)
+                + (Settings.PLAY_SDR.get() ? "+sdr" : "")
+                + (customActive ? "+cm:"
+                        + app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.videoCodecMode() + ":"
+                        + app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.resolutionMode() + ":"
+                        + app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.fallbackMode() + ":"
+                        + app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.audioCodecMode() : "");
         JsonKey key = new JsonKey(getter, choice, original);
         synchronized (CACHE) {
             String cached = CACHE.get(key);
             if (cached != null) return cached;
+        }
+        if (customActive) {
+            String customResult = app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.filterDashJson(original);
+            synchronized (CACHE) {
+                CACHE.put(key, customResult);
+            }
+            return customResult;
         }
 
         String result = original;

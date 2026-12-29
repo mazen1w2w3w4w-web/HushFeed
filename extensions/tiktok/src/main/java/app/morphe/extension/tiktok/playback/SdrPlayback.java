@@ -174,52 +174,63 @@ public final class SdrPlayback {
 
     /** The adaptive model map handed to {@code setDashVideoModelMap} or {@code SimVideo.setVideoModelMap}. */
     public static Map<?, ?> filterModelMap(Map<?, ?> original) {
-        if (original == null || !Settings.PLAY_SDR.get()) return original;
-        Object raw = original.get("dynamic_video");
-        if (!(raw instanceof Map<?, ?>)) return original;
-        Object list = ((Map<?, ?>) raw).get("dynamic_video_list");
-        if (!(list instanceof List<?>)) return original;
-        List<Object> sdr = sdrVariants((List<?>) list);
-        if (sdr == null) return original;
-        Map<Object, Object> dynamic = new LinkedHashMap<>((Map<?, ?>) raw);
-        dynamic.put("dynamic_video_list", sdr);
-        Map<Object, Object> result = new LinkedHashMap<>(original);
-        result.put("dynamic_video", dynamic);
-        describeModel("model map", ((List<?>) list).size(), sdr.size());
-        return result;
+        if (original == null) return null;
+        Map<?, ?> result = original;
+        if (Settings.PLAY_SDR.get()) {
+            Object raw = original.get("dynamic_video");
+            if (raw instanceof Map<?, ?>) {
+                Object list = ((Map<?, ?>) raw).get("dynamic_video_list");
+                if (list instanceof List<?>) {
+                    List<Object> sdr = sdrVariants((List<?>) list);
+                    if (sdr != null) {
+                        Map<Object, Object> dynamic = new LinkedHashMap<>((Map<?, ?>) raw);
+                        dynamic.put("dynamic_video_list", sdr);
+                        Map<Object, Object> sdrResult = new LinkedHashMap<>(original);
+                        sdrResult.put("dynamic_video", dynamic);
+                        describeModel("model map", ((List<?>) list).size(), sdr.size());
+                        result = sdrResult;
+                    }
+                }
+            }
+        }
+        return app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.filterDashMap(result);
     }
 
     /** The adaptive model string handed to {@code setDashVideoModelStr} or {@code SimVideo.setVideoModelStr}. */
     public static String filterModelJson(String original) {
-        if (original == null || !Settings.PLAY_SDR.get() || !original.contains("hdr_type")) return original;
-        synchronized (MODELS) {
-            String cached = MODELS.get(original);
-            if (cached != null) return cached;
-        }
+        if (original == null) return null;
         String result = original;
-        try {
-            JSONObject root = new JSONObject(original);
-            JSONObject dynamic = root.optJSONObject("dynamic_video");
-            JSONArray values = dynamic == null ? null : dynamic.optJSONArray("dynamic_video_list");
-            if (values != null) {
-                List<Object> variants = new ArrayList<>(values.length());
-                for (int i = 0; i < values.length(); i++) variants.add(values.get(i));
-                List<Object> sdr = sdrVariants(variants);
-                if (sdr != null) {
-                    JSONArray kept = new JSONArray();
-                    for (Object variant : sdr) kept.put(variant);
-                    dynamic.put("dynamic_video_list", kept);
-                    result = root.toString();
-                    describeModel("model string", variants.size(), sdr.size());
+        if (Settings.PLAY_SDR.get() && original.contains("hdr_type")) {
+            synchronized (MODELS) {
+                String cached = MODELS.get(original);
+                if (cached != null) result = cached;
+            }
+            if (result == original) {
+                try {
+                    JSONObject root = new JSONObject(original);
+                    JSONObject dynamic = root.optJSONObject("dynamic_video");
+                    JSONArray values = dynamic == null ? null : dynamic.optJSONArray("dynamic_video_list");
+                    if (values != null) {
+                        List<Object> variants = new ArrayList<>(values.length());
+                        for (int i = 0; i < values.length(); i++) variants.add(values.get(i));
+                        List<Object> sdr = sdrVariants(variants);
+                        if (sdr != null) {
+                            JSONArray kept = new JSONArray();
+                            for (Object variant : sdr) kept.put(variant);
+                            dynamic.put("dynamic_video_list", kept);
+                            result = root.toString();
+                            describeModel("model string", variants.size(), sdr.size());
+                        }
+                    }
+                } catch (JSONException exception) {
+                    // Not a model this can read, so the engine gets it as TikTok built it.
+                }
+                synchronized (MODELS) {
+                    MODELS.put(original, result);
                 }
             }
-        } catch (JSONException exception) {
-            // Not a model this can read, so the engine gets it as TikTok built it.
         }
-        synchronized (MODELS) {
-            MODELS.put(original, result);
-        }
-        return result;
+        return app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.filterDashJson(result);
     }
 
     /**

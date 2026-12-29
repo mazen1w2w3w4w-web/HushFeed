@@ -3070,6 +3070,37 @@ public class Settings extends BaseSettings {
             false
     );
 
+    // "Your modifications" (password-protected) settings — all data-saving defaults enabled.
+    public static final BooleanSetting CUSTOM_MODS_SAD_FILTER_ENABLED =
+            new BooleanSetting("custom_mods_sad_filter_enabled", TRUE);
+    public static final StringSetting CUSTOM_MODS_SAD_KEYWORDS = new StringSetting(
+            "custom_mods_sad_keywords",
+            app.morphe.extension.tiktok.custommods.CustomModsFilter.DEFAULT_SAD_KEYWORDS
+    ) {
+        @Override
+        protected String coerce(String newValue) {
+            String problem = app.morphe.extension.tiktok.custommods.CustomModsFilter.problem(newValue);
+            if (problem != null) throw new IllegalArgumentException(problem);
+            return newValue == null ? "" : newValue;
+        }
+    };
+    public static final StringSetting CUSTOM_MODS_VIDEO_CODEC =
+            new StringSetting("custom_mods_video_codec", "eco");
+    public static final BooleanSetting CUSTOM_MODS_FORCE_AV1_SOFTWARE =
+            new BooleanSetting("custom_mods_force_av1_software", TRUE);
+    public static final StringSetting CUSTOM_MODS_RESOLUTION =
+            new StringSetting("custom_mods_resolution", "320");
+    public static final StringSetting CUSTOM_MODS_RESOLUTION_FALLBACK =
+            new StringSetting("custom_mods_resolution_fallback", "lower");
+    public static final StringSetting CUSTOM_MODS_AUDIO_CODEC =
+            new StringSetting("custom_mods_audio_codec", "eco");
+    public static final BooleanSetting CUSTOM_MODS_PRELOAD_ENABLED =
+            new BooleanSetting("custom_mods_preload_enabled", TRUE, true);
+    public static final IntegerSetting CUSTOM_MODS_PRELOAD_COUNT =
+            new IntegerSetting("custom_mods_preload_count", 1, true).withRange(0, 10);
+    public static final BooleanSetting CUSTOM_MODS_USAGE_TRACKING_ENABLED =
+            new BooleanSetting("custom_mods_usage_tracking_enabled", TRUE);
+
     static {
         // Hushfeed's own state: remembered positions and choices, lists it observed, counters.
         // They keep their values while Hushfeed is paused; every other setting answers its

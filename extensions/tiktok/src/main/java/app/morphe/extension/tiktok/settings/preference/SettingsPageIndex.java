@@ -174,6 +174,10 @@ final class SettingsPageIndex {
         List<SearchResult> results = new ArrayList<>();
         PreferenceScreen scratch = fragment.getPreferenceManager().createPreferenceScreen(context);
         for (Section section : Section.values()) {
+            if (section == Section.CUSTOM_MODS
+                    && !app.morphe.extension.tiktok.custommods.CustomModsLock.isUnlocked()) {
+                continue;
+            }
             // Back up, Restore, Reset and Undo are added straight to their page rather than
             // through a category, so walking categories alone never saw them: searching
             // "backup" or "restore" answered "No matching settings" for four rows one page away.
@@ -504,6 +508,7 @@ final class SettingsPageIndex {
     /** Whether the bundle carries the patches behind this page. */
     static boolean isAvailable(Section section) {
         switch (section) {
+            case CUSTOM_MODS: return app.morphe.extension.tiktok.settings.preference.categories.CustomModsPreferenceCategory.isAvailable();
             case FEED_FILTER: return FeedFilterPreferenceCategory.isAvailable();
             case FEED_NAVIGATION: return FeedNavigationPreferenceCategory.isAvailable();
             case INTERFACE: return InterfacePreferenceCategory.isAvailable();
@@ -530,6 +535,8 @@ final class SettingsPageIndex {
             Section section
     ) {
         switch (section) {
+            case CUSTOM_MODS:
+                return new app.morphe.extension.tiktok.settings.preference.categories.CustomModsPreferenceCategory(context, screen);
             case FEED_FILTER:
                 return new FeedFilterPreferenceCategory(context, screen);
             case FEED_NAVIGATION:

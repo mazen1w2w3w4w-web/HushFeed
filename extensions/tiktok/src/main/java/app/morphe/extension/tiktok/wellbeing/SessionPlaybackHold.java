@@ -307,6 +307,7 @@ public final class SessionPlaybackHold {
             return;
         }
         if (!(aid instanceof String) || ((String) aid).isEmpty() || manager == null) return;
+        app.morphe.extension.tiktok.custommods.CustomModsUsageTracker.onVideoStarted((String) aid, aweme);
         rememberFirstFrame(controller, aweme, manager, (String) aid, sourceAtEntry, receivedAt);
         // Snapshot identity now: a recycled controller can have another video or manager by the
         // time main runs. Neither the controller nor the manager is retained by the queued work.

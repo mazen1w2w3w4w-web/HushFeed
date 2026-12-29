@@ -31,11 +31,21 @@ public final class FeedPrefetch {
     /** The player can start before the first feed view is ready. */
     private static int window() {
         try {
+            int custom = app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.effectivePreloadCount();
+            if (custom >= 0) return custom;
             int count = Settings.FEED_PREFETCH_COUNT.get();
             return count > 0 && !FeedStartupBuffer.savingData() ? count : 0;
         } catch (RuntimeException | LinkageError error) {
             Logger.printException(() -> "Could not read the feed preload count", error);
             return 0;
+        }
+    }
+
+    private static boolean hasCustomCap() {
+        try {
+            return app.morphe.extension.tiktok.custommods.CustomModsMediaPolicy.effectivePreloadCount() >= 0;
+        } catch (RuntimeException | LinkageError ignored) {
+            return false;
         }
     }
 
@@ -48,8 +58,9 @@ public final class FeedPrefetch {
         // sibling belongs to other panels, including their own backward preload rules.
         if ((id != 0x7919 && id != 0x7922) || json == null) return json;
         String scene = id == 0x7922 ? "scene_home_page" : "feed";
+        boolean customCap = hasCustomCap();
         int ahead = window();
-        if (ahead <= 0) return json;
+        if (!customCap && ahead <= 0) return json;
         try {
             JSONObject root = new JSONObject(json);
             JSONObject strategy = root.getJSONObject("strategy_center_v1")
@@ -58,12 +69,12 @@ public final class FeedPrefetch {
             JSONArray tasks = strategy.getJSONArray("tasks");
             if (tasks.length() == 0) return json;
             JSONObject first = tasks.getJSONObject(0);
-            if (first.optInt("offset", 0) != 0 || first.getInt("count") <= 0) return json;
+            if (first.optInt("offset", 0) != 0 || first.getInt("count") < 0) return json;
             first.put("count", ahead);
             if (id == 0x7922) {
                 // The downloaded dynamic policy caps the task separately on fast and slow links.
-                if (strategy.optInt("high_max_count", 0) > 0) strategy.put("high_max_count", ahead);
-                if (strategy.optInt("low_max_count", 0) > 0) strategy.put("low_max_count", ahead);
+                if (customCap || strategy.optInt("high_max_count", 0) > 0) strategy.put("high_max_count", ahead);
+                if (customCap || strategy.optInt("low_max_count", 0) > 0) strategy.put("low_max_count", ahead);
             }
             // Later passes may fetch more bytes per video. Keep them within the same window.
             for (int i = tasks.length() - 1; i > 0; --i) {
@@ -72,6 +83,11 @@ public final class FeedPrefetch {
                 if (offset >= ahead) tasks.remove(i);
                 else if (offset >= 0 && task.getInt("count") > ahead - offset) {
                     task.put("count", ahead - offset);
+                }
+            }
+            if (ahead == 0 && customCap) {
+                for (int i = tasks.length() - 1; i >= 0; --i) {
+                    if (tasks.getJSONObject(i).optInt("offset", 0) >= 0) tasks.getJSONObject(i).put("count", 0);
                 }
             }
             HookStatus.bound(FAMILY, "native player " + ahead);
@@ -84,8 +100,18 @@ public final class FeedPrefetch {
 
     /** For You often requests only six posts. Leave room for the one on screen as well. */
     public static Integer request(Integer original) {
+        boolean customCap = hasCustomCap();
         int ahead = window();
-        if (ahead <= 0 || original == null || original <= 0 || original > ahead) return original;
+        if (original == null || original <= 0) return original;
+        if (customCap) {
+            int maxMeta = Math.max(ahead + 2, 4);
+            if (original > maxMeta) {
+                HookStatus.bound(FAMILY, "feed request cap " + maxMeta);
+                return maxMeta;
+            }
+            return original;
+        }
+        if (ahead <= 0 || original > ahead) return original;
         HookStatus.bound(FAMILY, "feed request " + (ahead + 1));
         return ahead + 1;
     }
@@ -195,6 +221,7 @@ public final class FeedPrefetch {
     }
 
     static String playableId(Object row) {
+        if (app.morphe.extension.tiktok.custommods.CustomModsFilter.isBlocked(row)) return null;
         Object aid = Reflect.invoke(row, "getAid");
         return aid instanceof String id && !id.isEmpty() && Reflect.invoke(row, "getVideo") != null
                 && Boolean.FALSE.equals(Reflect.invoke(row, "isAd"))
@@ -211,8 +238,9 @@ public final class FeedPrefetch {
 
     /** Older player, forward only. A cached next post can move the task's starting offset. */
     public static int count(int nativeCount, int offset) {
+        boolean customCap = hasCustomCap();
         int ahead = window();
-        if (ahead <= 0 || nativeCount <= 0 || offset < 0) return nativeCount;
+        if ((!customCap && ahead <= 0) || nativeCount <= 0 || offset < 0) return nativeCount;
         HookStatus.bound(FAMILY, "legacy player " + ahead);
         return Math.max(0, ahead - offset);
     }

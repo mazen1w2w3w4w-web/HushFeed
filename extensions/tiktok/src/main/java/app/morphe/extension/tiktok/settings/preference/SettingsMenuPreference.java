@@ -59,7 +59,9 @@ public final class SettingsMenuPreference extends PreferenceGroup {
         GRID,
         LIST,
         /** If your account gets suspended: a ring with a bar through it. */
-        BLOCKED
+        BLOCKED,
+        /** Password-protected Your modifications section. */
+        LOCK
     }
 
     private final Icon menuIcon;
@@ -794,6 +796,16 @@ public final class SettingsMenuPreference extends PreferenceGroup {
                     canvas.drawCircle(cx, cy, ring, line);
                     float slash = ring * 0.7071f;
                     canvas.drawLine(cx - slash, cy - slash, cx + slash, cy + slash, line);
+                    break;
+                case LOCK:
+                    float bodyW = bounds.width() * 0.36f;
+                    float bodyH = bounds.height() * 0.28f;
+                    float bodyTop = cy - bounds.height() * 0.02f;
+                    RectF lockBody = new RectF(cx - bodyW / 2f, bodyTop, cx + bodyW / 2f, bodyTop + bodyH);
+                    canvas.drawRoundRect(lockBody, bounds.width() * 0.06f, bounds.width() * 0.06f, line);
+                    float shackleR = bodyW * 0.30f;
+                    RectF shackle = new RectF(cx - shackleR, bodyTop - shackleR * 1.4f, cx + shackleR, bodyTop + shackleR * 0.4f);
+                    canvas.drawArc(shackle, 180, 180, false, line);
                     break;
             }
         }

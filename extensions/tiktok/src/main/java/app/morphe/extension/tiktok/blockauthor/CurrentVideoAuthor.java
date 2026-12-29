@@ -174,6 +174,7 @@ public final class CurrentVideoAuthor {
         if (awemeId.equals(playingAwemeId)) {
             return;
         }
+        app.morphe.extension.tiktok.custommods.CustomModsUsageTracker.onVideoStarted(awemeId, null);
         synchronized (SELECTING) {
             if (awemeId.equals(playingAwemeId)) return;
             playingAwemeId = awemeId;

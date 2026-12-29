@@ -4928,3 +4928,78 @@ Send them once I reply	ส่งเมื่อฉันตอบกลับ
 A chat stays unread for the other person until you send a message in it. For five minutes after each message you send there, they see when you've read the chat.	แชทจะยังไม่ถูกอ่านสำหรับอีกฝ่ายจนกว่าคุณจะส่งข้อความในแชทนั้น ภายในห้านาทีหลังจากแต่ละข้อความที่คุณส่งที่นั่น อีกฝ่ายจะเห็นว่าคุณอ่านแชทแล้วเมื่อใด
 Watch LIVEs signed out	ดู LIVE โดยไม่ต้องเข้าสู่ระบบ
 While you're signed out, a LIVE you tap plays on tiktok.com's page inside TikTok instead of TikTok's sign-in screen. Signed in, LIVEs open as usual.	ขณะที่คุณยังไม่ได้เข้าสู่ระบบ LIVE ที่คุณแตะจะเล่นบนหน้า tiktok.com ภายใน TikTok แทนหน้าจอเข้าสู่ระบบของ TikTok เมื่อเข้าสู่ระบบแล้ว LIVE จะเปิดตามปกติ
+Your modifications	Your modifications
+Data saver, codecs, sad filter and daily usage	Data saver, codecs, sad filter and daily usage
+Enter the password to open Your modifications.	Enter the password to open Your modifications.
+Wrong password. Try again.	Wrong password. Try again.
+Sad content and music blocking	Sad content and music blocking
+Block sad content and sad songs	Block sad content and sad songs
+Checks captions, hashtags, song names, sound authors, text stickers, and creator names before TikTok downloads or preloads a video.	Checks captions, hashtags, song names, sound authors, text stickers, and creator names before TikTok downloads or preloads a video.
+Blocked sad keywords (one per line)	Blocked sad keywords (one per line)
+Write one keyword, hashtag, or song name per line. Matching checks video metadata first before loading the video.	Write one keyword, hashtag, or song name per line. Matching checks video metadata first before loading the video.
+Sample caption or song name to test	Sample caption or song name to test
+Restore default sad keywords	Restore default sad keywords
+Replaces the list above with the built-in Arabic and English sad content and song keywords.	Replaces the list above with the built-in Arabic and English sad content and song keywords.
+Replace your current keyword list with the default sad keywords?	Replace your current keyword list with the default sad keywords?
+Type a caption, hashtag, or song name to test.	Type a caption, hashtag, or song name to test.
+Not blocked by any keyword line.	Not blocked by any keyword line.
+Blocked by line: %1$s	Blocked by line: %1$s
+Video codec and resolution	Video codec and resolution
+Device decoder support	Device decoder support
+Preferred video codec	Preferred video codec
+Eco (AV1 → VP9 → ByteVC2 → HEVC → H.264)	Eco (AV1 → VP9 → ByteVC2 → HEVC → H.264)
+AV1 first (software fallback allowed)	AV1 first (software fallback allowed)
+VP9 first	VP9 first
+ByteVC2 first	ByteVC2 first
+HEVC / H.265 (ByteVC1) first	HEVC / H.265 (ByteVC1) first
+H.264 (AVC) first	H.264 (AVC) first
+Automatic (TikTok default)	Automatic (TikTok default)
+Eco chooses AV1 first, then VP9, ByteVC2, HEVC (H.265), and H.264. Applies to playback and preloaded videos.	Eco chooses AV1 first, then VP9, ByteVC2, HEVC (H.265), and H.264. Applies to playback and preloaded videos.
+Allow AV1 without hardware decoder	Allow AV1 without hardware decoder
+Keeps AV1 first even if your phone has no hardware AV1 chip so software decoding can run.	Keeps AV1 first even if your phone has no hardware AV1 chip so software decoding can run.
+Preferred video resolution	Preferred video resolution
+320p	320p
+288p	288p
+240p	240p
+432p	432p
+576p	576p
+640p	640p
+960p	960p
+1440p	1440p
+2160p	2160p
+Choose the target resolution for playback and preloading. Default is 320p.	Choose the target resolution for playback and preloading. Default is 320p.
+If chosen resolution is unavailable	If chosen resolution is unavailable
+Choose lower resolution	Choose lower resolution
+Choose higher resolution	Choose higher resolution
+When TikTok does not offer your exact resolution, pick the closest lower or higher one.	When TikTok does not offer your exact resolution, pick the closest lower or higher one.
+Audio codec	Audio codec
+Preferred audio codec	Preferred audio codec
+Eco (Opus → HE-AAC → AAC → MP3)	Eco (Opus → HE-AAC → AAC → MP3)
+Opus first	Opus first
+HE-AAC first	HE-AAC first
+AAC first	AAC first
+MP3 first	MP3 first
+Eco picks Opus first, then HE-AAC, AAC, and MP3 when offered by TikTok's adaptive model.	Eco picks Opus first, then HE-AAC, AAC, and MP3 when offered by TikTok's adaptive model.
+Preload and buffering control	Preload and buffering control
+Limit TikTok video preloading	Limit TikTok video preloading
+Stops TikTok from preloading many videos ahead so you save mobile data. Preloaded videos follow your resolution and codec settings above.	Stops TikTok from preloading many videos ahead so you save mobile data. Preloaded videos follow your resolution and codec settings above.
+Videos to preload after current video	Videos to preload after current video
+Choose 0 to stop preloading ahead, or 1 to 10 upcoming videos. Restart TikTok after changing this.	Choose 0 to stop preloading ahead, or 1 to 10 upcoming videos. Restart TikTok after changing this.
+Today's usage only	Today's usage only
+Track today's videos and data usage	Track today's videos and data usage
+Records only today's played videos, real codecs, resolutions, and data used. Previous days are deleted automatically.	Records only today's played videos, real codecs, resolutions, and data used. Previous days are deleted automatically.
+View today's video and data log	View today's video and data log
+Clear today's usage log	Clear today's usage log
+Deletes all recorded video stats for today.	Deletes all recorded video stats for today.
+Delete all usage records for today?	Delete all usage records for today?
+Date: %1$s · Played: %2$d · Blocked: %3$d · Used: %4$s	Date: %1$s · Played: %2$d · Blocked: %3$d · Used: %4$s
+Date: %1$s\nVideos played today: %2$d\nBlocked sad videos today: %3$d\nTotal data used today: %4$s	Date: %1$s\nVideos played today: %2$d\nBlocked sad videos today: %3$d\nTotal data used today: %4$s
+(Previous days are automatically deleted at midnight.)	(Previous days are automatically deleted at midnight.)
+No videos played today yet.	No videos played today yet.
+Today's video and data log	Today's video and data log
+Video codec	Video codec
+Resolution	Resolution
+Data used	Data used
+File size	File size
+Real decoder	Real decoder
+Selected gear	Selected gear

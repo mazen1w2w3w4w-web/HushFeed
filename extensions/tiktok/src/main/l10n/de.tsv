@@ -4928,3 +4928,78 @@ Send them once I reply	Erst senden, wenn ich antworte
 A chat stays unread for the other person until you send a message in it. For five minutes after each message you send there, they see when you've read the chat.	Ein Chat bleibt für die andere Person ungelesen, bis du darin eine Nachricht sendest. Fünf Minuten nach jeder Nachricht, die du dort sendest, sieht sie, wann du den Chat gelesen hast.
 Watch LIVEs signed out	LIVEs ohne Anmeldung ansehen
 While you're signed out, a LIVE you tap plays on tiktok.com's page inside TikTok instead of TikTok's sign-in screen. Signed in, LIVEs open as usual.	Solange du abgemeldet bist, läuft ein angetipptes LIVE auf der Seite von tiktok.com in TikTok statt TikToks Anmeldebildschirm. Angemeldet öffnen sich LIVEs wie gewohnt.
+Your modifications	Deine Anpassungen
+Data saver, codecs, sad filter and daily usage	Datensparmodus, Codecs, Traurig-Filter und täglicher Verbrauch
+Enter the password to open Your modifications.	Passwort eingeben, um Deine Anpassungen zu öffnen.
+Wrong password. Try again.	Falsches Passwort. Bitte erneut versuchen.
+Sad content and music blocking	Traurige Inhalte und Musik blockieren
+Block sad content and sad songs	Traurige Inhalte und traurige Lieder blockieren
+Checks captions, hashtags, song names, sound authors, text stickers, and creator names before TikTok downloads or preloads a video.	Prüft Beschreibungen, Hashtags, Songnamen, Tonautoren, Textsticker und Erstellernamen, bevor TikTok ein Video lädt oder vorab lädt.
+Blocked sad keywords (one per line)	Blockierte Schlüsselwörter (eines pro Zeile)
+Write one keyword, hashtag, or song name per line. Matching checks video metadata first before loading the video.	Ein Schlüsselwort, Hashtag oder Songname pro Zeile. Die Prüfung erfolgt zuerst anhand der Metadaten.
+Sample caption or song name to test	Beispielbeschreibung oder Songname zum Testen
+Restore default sad keywords	Standard-Schlüsselwörter wiederherstellen
+Replaces the list above with the built-in Arabic and English sad content and song keywords.	Ersetzt die Liste durch die integrierten arabischen und englischen Schlüsselwörter.
+Replace your current keyword list with the default sad keywords?	Aktuelle Liste durch die Standard-Schlüsselwörter ersetzen?
+Type a caption, hashtag, or song name to test.	Beschreibung, Hashtag oder Songname zum Testen eingeben.
+Not blocked by any keyword line.	Von keiner Zeile blockiert.
+Blocked by line: %1$s	Blockiert durch Zeile: %1$s
+Video codec and resolution	Video-Codec und Auflösung
+Device decoder support	Unterstützte Decoder auf diesem Gerät
+Preferred video codec	Bevorzugter Video-Codec
+Eco (AV1 → VP9 → ByteVC2 → HEVC → H.264)	Sparsam (AV1 → VP9 → ByteVC2 → HEVC → H.264)
+AV1 first (software fallback allowed)	AV1 zuerst (Software-Fallback erlaubt)
+VP9 first	VP9 zuerst
+ByteVC2 first	ByteVC2 zuerst
+HEVC / H.265 (ByteVC1) first	HEVC / H.265 (ByteVC1) zuerst
+H.264 (AVC) first	H.264 (AVC) zuerst
+Automatic (TikTok default)	Automatisch (TikTok-Standard)
+Eco chooses AV1 first, then VP9, ByteVC2, HEVC (H.265), and H.264. Applies to playback and preloaded videos.	Sparsam wählt zuerst AV1, dann VP9, ByteVC2, HEVC (H.265) und H.264.
+Allow AV1 without hardware decoder	AV1 ohne Hardware-Decoder erlauben
+Keeps AV1 first even if your phone has no hardware AV1 chip so software decoding can run.	Lässt AV1 zuerst, auch ohne Hardware-AV1-Decoder, damit Software-Decoding genutzt wird.
+Preferred video resolution	Bevorzugte Videoauflösung
+320p	320p
+288p	288p
+240p	240p
+432p	432p
+576p	576p
+640p	640p
+960p	960p
+1440p	1440p
+2160p	2160p
+Choose the target resolution for playback and preloading. Default is 320p.	Zielauflösung für Wiedergabe und Vorladen wählen. Standard ist 320p.
+If chosen resolution is unavailable	Wenn die gewählte Auflösung nicht verfügbar ist
+Choose lower resolution	Niedrigere Auflösung wählen
+Choose higher resolution	Höhere Auflösung wählen
+When TikTok does not offer your exact resolution, pick the closest lower or higher one.	Wenn TikTok die exakte Auflösung nicht anbietet, wird die nächstniedrigere oder nächsthöhere gewählt.
+Audio codec	Audio-Codec
+Preferred audio codec	Bevorzugter Audio-Codec
+Eco (Opus → HE-AAC → AAC → MP3)	Sparsam (Opus → HE-AAC → AAC → MP3)
+Opus first	Opus zuerst
+HE-AAC first	HE-AAC zuerst
+AAC first	AAC zuerst
+MP3 first	MP3 zuerst
+Eco picks Opus first, then HE-AAC, AAC, and MP3 when offered by TikTok's adaptive model.	Sparsam wählt zuerst Opus, dann HE-AAC, AAC und MP3.
+Preload and buffering control	Vorlade-Steuerung
+Limit TikTok video preloading	TikTok-Vorladen begrenzen
+Stops TikTok from preloading many videos ahead so you save mobile data. Preloaded videos follow your resolution and codec settings above.	Verhindert übermäßiges Vorladen, um Daten zu sparen.
+Videos to preload after current video	Vorzuladende Videos nach dem aktuellen Video
+Choose 0 to stop preloading ahead, or 1 to 10 upcoming videos. Restart TikTok after changing this.	0 stoppt das Vorladen, 1 bis 10 legt die Anzahl fest. TikTok nach Änderung neu starten.
+Today's usage only	Nur heutiger Verbrauch
+Track today's videos and data usage	Heutige Videos und Datenverbrauch erfassen
+Records only today's played videos, real codecs, resolutions, and data used. Previous days are deleted automatically.	Speichert nur die heutigen Videos, echte Codecs, Auflösungen und Datenverbrauch.
+View today's video and data log	Heutiges Video- und Datenprotokoll anzeigen
+Clear today's usage log	Heutiges Protokoll löschen
+Deletes all recorded video stats for today.	Löscht alle heute gespeicherten Videostatistiken.
+Delete all usage records for today?	Alle heutigen Verbrauchsdaten löschen?
+Date: %1$s · Played: %2$d · Blocked: %3$d · Used: %4$s	Datum: %1$s · Gespielt: %2$d · Blockiert: %3$d · Verbrauch: %4$s
+Date: %1$s\nVideos played today: %2$d\nBlocked sad videos today: %3$d\nTotal data used today: %4$s	Datum: %1$s\nHeute gespielte Videos: %2$d\nHeute blockierte Videos: %3$d\nHeutiger Datenverbrauch: %4$s
+(Previous days are automatically deleted at midnight.)	(Frühere Tage werden um Mitternacht automatisch gelöscht.)
+No videos played today yet.	Heute wurden noch keine Videos abgespielt.
+Today's video and data log	Heutiges Video- und Datenprotokoll
+Video codec	Video-Codec
+Resolution	Auflösung
+Data used	Datenverbrauch
+File size	Dateigröße
+Real decoder	Echter Decoder
+Selected gear	Gewählte Stufe

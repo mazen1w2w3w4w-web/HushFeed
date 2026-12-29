@@ -19,7 +19,7 @@ import org.json.JSONTokener;
 
 /** Selects only actual video gears, never cover or thumbnail URLs. */
 public final class QualitySelector {
-    private static final Pattern HEIGHT = Pattern.compile("(?<![0-9])(2160|1440|1080|960|720|640|576|540|480|432|360|288|240)(?![0-9])");
+    private static final Pattern HEIGHT = Pattern.compile("(?<![0-9])(2160|1440|1080|960|720|640|576|540|480|432|360|320|288|240)(?![0-9])");
     private QualitySelector() {}
 
     /**
@@ -163,7 +163,9 @@ public final class QualitySelector {
         int target;
         switch (mode == null ? "" : mode) {
             case "highest": case "lowest": target = 0; break;
-            case "1080": case "720": case "540": case "480": case "360": target = Integer.parseInt(mode); break;
+            case "2160": case "1440": case "1080": case "960": case "720": case "640":
+            case "576": case "540": case "480": case "432": case "360": case "320":
+            case "288": case "240": target = Integer.parseInt(mode); break;
             default: return null;
         }
         // Each gear's height is read once: the name's pattern and the address reads ran for both

@@ -94,6 +94,7 @@ public final class FinishLastVideo {
 
     /** Called from {@code PlayerController.onPlayCompleted} with the video that finished. */
     public static void onPlayCompleted(String awemeId) {
+        app.morphe.extension.tiktok.custommods.CustomModsUsageTracker.onVideoCompleted(awemeId);
         String id = finishing;
         if (id == null || !id.equals(awemeId)) return;
         end();

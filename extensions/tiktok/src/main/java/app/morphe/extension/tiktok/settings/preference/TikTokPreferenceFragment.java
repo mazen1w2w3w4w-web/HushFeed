@@ -162,6 +162,7 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
      * Downloads row promised quality and subtitles while its page said path and watermark.
      */
     enum Section {
+        CUSTOM_MODS("Your modifications", "Data saver, codecs, sad filter and daily usage", SettingsMenuPreference.Icon.LOCK),
         FEED_FILTER("Feed filter", "Choose what reaches your feed", SettingsMenuPreference.Icon.FILTER),
         FEED_NAVIGATION("Feed tabs", "Arrange your feed and bottom tabs", SettingsMenuPreference.Icon.TABS),
         INTERFACE("Feed screen", "Captions, gestures and on-screen controls", SettingsMenuPreference.Icon.LAYOUT),
@@ -1103,6 +1104,14 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
     }
 
     void selectSection(Section section) {
+        if (section == Section.CUSTOM_MODS
+                && !app.morphe.extension.tiktok.custommods.CustomModsLock.isUnlocked()) {
+            app.morphe.extension.tiktok.custommods.CustomModsLock.prompt(getActivity(), () -> {
+                if (!isAdded()) return;
+                selectSection(section);
+            });
+            return;
+        }
         closeSearch();
         openPage(section);
         updateUIToSettingValues();
@@ -1120,6 +1129,14 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
      */
     void openPage(Section section) {
         if (section == null) return;
+        if (section == Section.CUSTOM_MODS
+                && !app.morphe.extension.tiktok.custommods.CustomModsLock.isUnlocked()) {
+            app.morphe.extension.tiktok.custommods.CustomModsLock.prompt(getActivity(), () -> {
+                if (!isAdded()) return;
+                openPage(section);
+            });
+            return;
+        }
         SettingsMenuPreference menu = home.sectionMenus.get(section);
         if (menu == null) return;
         if (settingsAsList()) {
@@ -1344,6 +1361,14 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
     }
 
     private void openSection(Section section, String targetKey, String targetMember) {
+        if (section == Section.CUSTOM_MODS
+                && !app.morphe.extension.tiktok.custommods.CustomModsLock.isUnlocked()) {
+            app.morphe.extension.tiktok.custommods.CustomModsLock.prompt(getActivity(), () -> {
+                if (!isAdded()) return;
+                openSection(section, targetKey, targetMember);
+            });
+            return;
+        }
         closeSearch();
         openPage(section);
         updateUIToSettingValues();
@@ -1444,6 +1469,9 @@ public class TikTokPreferenceFragment extends TikTokPreferenceBinding {
     @Override
     public void onDestroy() {
         budgetTicks.removeCallbacks(budgetTick);
+        if (getActivity() == null || !getActivity().isChangingConfigurations()) {
+            app.morphe.extension.tiktok.custommods.CustomModsLock.lock();
+        }
         if (activeFragment == this) {
             activeFragment = null;
             // The pending key deliberately survives: the picker destroys this fragment while it
